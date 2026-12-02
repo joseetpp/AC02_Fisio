@@ -41,7 +41,7 @@ public class Connexio {
         config.setPassword(props.getProperty("DB_PASSWORD"));
         config.setMaximumPoolSize(Integer.parseInt(props.getProperty("DB_MAX_POOL")));
         // Crea el pool de conexiones activo
-        dataSource = new HikariDataSource();
+        dataSource = new HikariDataSource(config);
     }
     public static Connection gConnection() throws SQLException{
         if(dataSource == null || dataSource.isClosed()){
